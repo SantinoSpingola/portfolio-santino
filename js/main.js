@@ -339,3 +339,44 @@ panel.addEventListener("scroll", () => {
   const max = panel.scrollHeight - panel.clientHeight;
   progress.style.transform = `scaleX(${max > 0 ? panel.scrollTop / max : 0})`;
 }, { passive:true });
+
+/* ============================================================
+   AJUSTE — ninguna palabra se corta: la lista toma el tamaño que
+   permite a la palabra más larga entrar entera, y cada título de
+   caso se achica solo si una palabra no entra en su columna
+   ============================================================ */
+function fitList() {
+  const links = [...projects.querySelectorAll("a")];
+  const probe = 100;
+  projects.style.setProperty("--list-size", `${probe}px`);
+  const widest = Math.max(...links.map(a => a.offsetWidth));
+  // Girada ocupa menos ancho: se aprovecha ese margen sin que se salga de la pantalla
+  const room   = projects.clientWidth * (window.innerWidth < 768 ? 1.25 : 1);
+  const max    = window.innerWidth * (window.innerWidth < 768 ? .13 : .096);
+  const size   = Math.min(max, probe * room / widest);
+  projects.style.setProperty("--list-size", `${size.toFixed(1)}px`);
+}
+
+function fitTitle(el) {
+  el.style.fontSize = "";
+  const w = el.clientWidth;
+  if (w && el.scrollWidth > w) {
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    el.style.fontSize = `${Math.floor(fs * w / el.scrollWidth * .98)}px`;
+  }
+}
+const fitActiveTitle = () => {
+  const t = panel.querySelector(".sheet.is-active .case-title");
+  if (t) fitTitle(t);
+};
+
+// Se reajusta al abrir cada hoja, al cambiar el tamaño y cuando carga la tipografía
+new MutationObserver(fitActiveTitle).observe(panel, { subtree:true, attributes:true, attributeFilter:["class"] });
+let fitTimer;
+window.addEventListener("resize", () => {
+  clearTimeout(fitTimer);
+  fitTimer = setTimeout(() => { fitList(); fitActiveTitle(); }, 120);
+});
+fitList();
+fitActiveTitle();
+if (document.fonts) document.fonts.ready.then(() => { fitList(); fitActiveTitle(); });
