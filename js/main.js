@@ -25,7 +25,30 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 /* ============================================================
    INTRO — el logo sube y la lista gira a su lugar
    ============================================================ */
-setTimeout(() => document.body.classList.remove("intro"), 150);
+const splash = document.getElementById("splash");
+const startIntro = () => document.body.classList.remove("intro");
+
+if (document.documentElement.classList.contains("splash-on") && splash) {
+  // El logo entra, se sostiene y sale; la cortina sube y recién ahí gira la lista
+  let leaving = false;
+  const leave = () => {
+    if (leaving) return;
+    leaving = true;
+    splash.classList.add("is-out");
+    setTimeout(startIntro, 700);
+    setTimeout(() => {
+      document.documentElement.classList.remove("splash-on");
+      splash.remove();
+    }, 1500);
+  };
+  const timer = setTimeout(leave, 2300);
+  // Click o tecla: se saltea
+  const skip = () => { clearTimeout(timer); leave(); };
+  splash.addEventListener("click", skip);
+  window.addEventListener("keydown", skip, { once:true });
+} else {
+  setTimeout(startIntro, 150);
+}
 
 /* ============================================================
    CERTIFICACIONES

@@ -620,3 +620,81 @@ html[data-mode="night"] .feature-tag { color:#000; }
   .case-nav { grid-template-columns:1fr 1fr; }
   .case-all { display:none; }
 }
+
+/* ============================================================
+   ENTRADA — logo de spingola centrado
+   ============================================================ */
+.splash { display:none; }
+.splash-on body { overflow:hidden; }
+.splash-on .splash {
+  --h:clamp(44px, 6.4vw, 92px);
+  --io:cubic-bezier(.77, 0, .175, 1);
+  position:fixed; inset:0; z-index:300;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:calc(var(--h) * .55);
+  background:var(--bg);
+  color:#fff;
+  cursor:pointer;
+  clip-path:inset(0 0 0 0);
+  transition:clip-path 1s var(--io) .45s;
+}
+html[data-mode="light"] .splash { color:#151515; }
+
+.splash-logo {
+  display:flex; align-items:flex-start;
+  gap:calc(var(--h) * .26);
+  height:var(--h);
+}
+.splash-iso, .splash-word {
+  display:block; background:currentColor;
+  -webkit-mask:var(--img) center / contain no-repeat;
+          mask:var(--img) center / contain no-repeat;
+}
+.splash-iso {
+  --img:url("../img/spingola-isotipo.png");
+  width:calc(var(--h) * 1.05);
+  height:calc(var(--h) * .91);
+  animation:isoIn 1.2s cubic-bezier(.34, 1.56, .64, 1) .15s both;
+}
+.splash-word {
+  --img:url("../img/spingola-wordmark.png");
+  width:calc(var(--h) * 3.87);
+  height:var(--h);
+  animation:wordIn .9s var(--io) .75s both;
+}
+.splash-tag {
+  font-size:clamp(11px, 1vw, 14px);
+  letter-spacing:.08em; text-transform:uppercase;
+  animation:tagIn .8s var(--ease) 1.3s both;
+}
+
+@keyframes isoIn {
+  from { transform:scale(0) rotate(-260deg); opacity:0; }
+  60%  { opacity:1; }
+}
+@keyframes wordIn {
+  from { clip-path:inset(0 100% 0 0); transform:translateX(-14px); }
+  to   { clip-path:inset(0 0 0 0);    transform:none; }
+}
+@keyframes tagIn {
+  from { opacity:0; transform:translateY(10px); }
+  to   { opacity:.75; transform:none; }
+}
+
+/* Salida: el asterisco gira y se achica, la palabra se borra y la cortina sube */
+.splash.is-out { clip-path:inset(0 0 100% 0); }
+.splash.is-out .splash-iso  { animation:isoOut .7s var(--io) both; }
+.splash.is-out .splash-word { animation:wordOut .6s var(--io) both; }
+.splash.is-out .splash-tag  { animation:tagOut .4s var(--io) both; }
+@keyframes isoOut {
+  from { transform:none; }
+  to   { transform:rotate(180deg) scale(0); opacity:0; }
+}
+@keyframes wordOut {
+  from { clip-path:inset(0 0 0 0); }
+  to   { clip-path:inset(0 0 0 100%); transform:translateX(14px); }
+}
+@keyframes tagOut {
+  from { opacity:.75; }
+  to   { opacity:0; transform:translateY(-10px); }
+}

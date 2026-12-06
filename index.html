@@ -34,6 +34,8 @@
       var m = localStorage.getItem('color-mode');
       if (m === 'night' || m === 'light') document.documentElement.dataset.mode = m;
     } catch (e) {}
+    // Pantalla de entrada con el logo de spingola (se omite si el sistema pide menos movimiento)
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('splash-on');
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,6 +46,15 @@
 </head>
 
 <body class="intro">
+
+  <!-- ENTRADA — logo de spingola -->
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-logo">
+      <span class="splash-iso"></span>
+      <span class="splash-word"></span>
+    </div>
+    <p class="splash-tag">Software, automatización e IA para empresas</p>
+  </div>
 
   <a href="#work" class="skip-link">Saltar al contenido</a>
 
