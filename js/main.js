@@ -182,3 +182,137 @@ if (resolve(location.hash)) {
     openPanel(location.hash, { push:false });
   }, 0));
 }
+
+/* ============================================================
+   3D — la lista sigue al mouse y se inclina con la velocidad del scroll
+   ============================================================ */
+const finePointer = window.matchMedia("(pointer: fine)").matches;
+
+if (!reduceMotion) {
+  const target = { rx:0, ry:0, skew:0 };
+  const cur    = { rx:0, ry:0, skew:0 };
+  let lastY = window.scrollY;
+
+  if (finePointer) {
+    window.addEventListener("pointermove", e => {
+      const x = e.clientX / window.innerWidth  - .5;
+      const y = e.clientY / window.innerHeight - .5;
+      target.ry = x * 10;      // grados
+      target.rx = -y * 6;
+    }, { passive:true });
+    document.addEventListener("pointerleave", () => { target.rx = 0; target.ry = 0; });
+  }
+
+  (function loop() {
+    const dy = window.scrollY - lastY;
+    lastY = window.scrollY;
+    target.skew = Math.max(-8, Math.min(8, dy * .35));
+    cur.rx   += (target.rx   - cur.rx)   * .06;
+    cur.ry   += (target.ry   - cur.ry)   * .06;
+    cur.skew += (target.skew - cur.skew) * .12;
+    if (!document.body.classList.contains("panel-open")) {
+      projects.style.transform =
+        `rotateX(${cur.rx.toFixed(2)}deg) rotateY(${cur.ry.toFixed(2)}deg) skewY(${(cur.skew * .3).toFixed(2)}deg)`;
+    }
+    requestAnimationFrame(loop);
+  })();
+}
+
+/* ============================================================
+   PREVIEW — tarjeta que sigue al cursor y cuenta qué hay en cada sección
+   ============================================================ */
+if (finePointer) {
+  const card = document.createElement("div");
+  card.className = "peek";
+  card.setAttribute("aria-hidden", "true");
+  card.innerHTML = `<span class="peek-num"></span><p class="peek-desc"></p><span class="peek-cta">Abrir →</span>`;
+  document.body.appendChild(card);
+  const pos = { x:0, y:0, tx:0, ty:0 };
+
+  projects.querySelectorAll(".project").forEach(li => {
+    const a = li.querySelector("a");
+    li.addEventListener("mouseenter", () => {
+      card.querySelector(".peek-num").textContent  = a.dataset.info || "";
+      card.querySelector(".peek-desc").textContent = a.dataset.desc || "";
+      card.classList.add("is-on");
+    });
+    li.addEventListener("mouseleave", () => card.classList.remove("is-on"));
+  });
+  window.addEventListener("pointermove", e => { pos.tx = e.clientX; pos.ty = e.clientY; }, { passive:true });
+  (function follow() {
+    const vx = pos.tx - pos.x;
+    pos.x += vx * .18; pos.y += (pos.ty - pos.y) * .18;
+    const rot = Math.max(-12, Math.min(12, vx * .15));
+    card.style.transform = `translate3d(${pos.x + 24}px, ${pos.y + 24}px, 0) rotate(${rot.toFixed(2)}deg)`;
+    requestAnimationFrame(follow);
+  })();
+}
+
+/* ============================================================
+   TILT — tarjetas y capturas giran en 3D bajo el cursor
+   ============================================================ */
+if (finePointer && !reduceMotion) {
+  document.querySelectorAll(".tilt, .shots figure").forEach(el => {
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width  - .5;
+      const y = (e.clientY - r.top)  / r.height - .5;
+      el.style.setProperty("--rx", `${(-y * 8).toFixed(2)}deg`);
+      el.style.setProperty("--ry", `${(x * 10).toFixed(2)}deg`);
+      el.style.setProperty("--gx", `${((x + .5) * 100).toFixed(0)}%`);
+      el.style.setProperty("--gy", `${((y + .5) * 100).toFixed(0)}%`);
+    });
+    el.addEventListener("pointerleave", () => {
+      el.style.setProperty("--rx", "0deg");
+      el.style.setProperty("--ry", "0deg");
+    });
+  });
+}
+
+/* ============================================================
+   CASOS — anterior / siguiente, con flechas del teclado
+   ============================================================ */
+const caseOrder = [...document.querySelectorAll("#proyectos .index a")]
+  .map(a => a.getAttribute("href"))
+  .filter((h, i, arr) => arr.indexOf(h) === i && document.querySelector(h));
+
+const caseTitle = h => {
+  const s = document.querySelector(h);
+  return (s && s.dataset.title) || h.slice(1);
+};
+
+caseOrder.forEach((h, i) => {
+  const sheet = document.querySelector(h);
+  const prev  = caseOrder[(i - 1 + caseOrder.length) % caseOrder.length];
+  const next  = caseOrder[(i + 1) % caseOrder.length];
+  const nav = document.createElement("nav");
+  nav.className = "case-nav";
+  nav.setAttribute("aria-label", "Otros proyectos");
+  nav.innerHTML =
+    `<a href="${prev}" class="case-prev"><span>← Anterior</span><strong>${caseTitle(prev)}</strong></a>` +
+    `<a href="#proyectos" class="case-all"><span>${String(i + 1).padStart(2, "0")} / ${caseOrder.length}</span><strong>Todos los proyectos</strong></a>` +
+    `<a href="${next}" class="case-next"><span>Siguiente →</span><strong>${caseTitle(next)}</strong></a>`;
+  sheet.appendChild(nav);
+});
+
+document.addEventListener("keydown", e => {
+  if (!document.body.classList.contains("panel-open")) return;
+  if (e.target.closest("input, textarea, select")) return;
+  const active = panel.querySelector(".sheet.is-active");
+  const i = active ? caseOrder.indexOf(`#${active.id}`) : -1;
+  if (i < 0) return;
+  if (e.key === "ArrowRight") openPanel(caseOrder[(i + 1) % caseOrder.length]);
+  if (e.key === "ArrowLeft")  openPanel(caseOrder[(i - 1 + caseOrder.length) % caseOrder.length]);
+});
+
+/* ============================================================
+   PROGRESO — barra de lectura dentro del panel
+   ============================================================ */
+const progress = document.createElement("span");
+progress.className = "panel-progress";
+progress.setAttribute("aria-hidden", "true");
+panel.querySelector(".panel-top").appendChild(progress);
+panel.addEventListener("scroll", () => {
+  const max = panel.scrollHeight - panel.clientHeight;
+  progress.style.transform = `scaleX(${max > 0 ? panel.scrollTop / max : 0})`;
+}, { passive:true });

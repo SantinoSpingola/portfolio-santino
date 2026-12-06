@@ -15,7 +15,17 @@
   <meta property="og:description"
     content="Diseño y construyo sistemas de punta a punta: arquitectura, desarrollo, despliegue y operación en producción.">
   <meta property="og:locale" content="es_AR">
+  <meta property="og:url" content="https://portfolio.spingola.com.ar/">
+  <meta property="og:image" content="https://portfolio.spingola.com.ar/docs/portada.png">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://portfolio.spingola.com.ar/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%234801FF'/%3E%3Ctext x='32' y='47' font-family='Arial Black,Arial' font-weight='900' font-size='42' text-anchor='middle' fill='%23F2F2F2'%3ES%3C/text%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Santino Spingola",
+   "jobTitle":"Desarrollador de software · AI Engineer","url":"https://portfolio.spingola.com.ar/",
+   "sameAs":["https://github.com/SantinoSpingola","https://www.instagram.com/spingola.ai/","https://www.tiktok.com/@spingola.software"],
+   "knowsAbout":["Arquitectura de sistemas","Integraciones","Automatización","IA aplicada","Bitrix24","n8n","MCP"]}
+  </script>
 
   <script>
     document.documentElement.classList.remove('no-js');
@@ -46,13 +56,14 @@
   <!-- SECCIONES -->
   <main class="stage" id="work">
     <h1 class="sr-only">Santino Spingola — Desarrollo de software y arquitectura de sistemas.</h1>
+    <p class="hint" aria-hidden="true"><span class="hint-dot"></span>Elegí una sección para entrar · <kbd>Esc</kbd> para volver</p>
     <ul class="projects" id="projects">
-      <li class="project"><div class="project-box"><a href="#sobre-mi" data-info="01 — Quién soy">Sobre mí</a></div></li>
-      <li class="project"><div class="project-box"><a href="#experiencia" data-info="02 — Argensys IT Services">Experien-<br>cia</a></div></li>
-      <li class="project"><div class="project-box"><a href="#proyectos" data-info="03 — 15 proyectos">Proyectos</a></div></li>
-      <li class="project"><div class="project-box"><a href="#stack" data-info="04 — Herramientas">Stack</a></div></li>
-      <li class="project"><div class="project-box"><a href="#certificaciones" data-info="05 — Anthropic Academy">Certifi-<br>caciones</a></div></li>
-      <li class="project"><div class="project-box"><a href="#contacto" data-info="06 — Escribime">Contacto</a></div></li>
+      <li class="project"><div class="project-box"><a href="#sobre-mi" data-desc="Quién soy, cómo trabajo y qué construyo." data-info="01 — Quién soy">Sobre mí</a></div></li>
+      <li class="project"><div class="project-box"><a href="#experiencia" data-desc="AI Engineer independiente: integraciones, automatizaciones y agentes de IA." data-info="02 — Argensys IT Services">Experien-<br>cia</a></div></li>
+      <li class="project"><div class="project-box"><a href="#proyectos" data-desc="17 casos con problema, solución y decisiones técnicas. Nuevo: Hornalla." data-info="03 — 17 proyectos · nuevo: Hornalla">Proyectos</a></div></li>
+      <li class="project"><div class="project-box"><a href="#stack" data-desc="Lenguajes, APIs, infraestructura y calidad." data-info="04 — Herramientas">Stack</a></div></li>
+      <li class="project"><div class="project-box"><a href="#certificaciones" data-desc="Claude, Claude Code y AI Fluency, con verificación pública." data-info="05 — Anthropic Academy">Certifi-<br>caciones</a></div></li>
+      <li class="project"><div class="project-box"><a href="#contacto" data-desc="Mail, teléfono, WhatsApp y redes." data-info="06 — Escribime">Contacto</a></div></li>
     </ul>
   </main>
 
@@ -98,8 +109,10 @@
       </a>
       <nav class="panel-nav" aria-label="Secciones">
         <a href="#sobre-mi" class="nav-link"><span>01</span> <strong>sobre mí</strong></a>
-        <a href="#proyectos" class="nav-link"><span>02</span> <strong>proyectos</strong></a>
-        <a href="#contacto" class="nav-link"><span>03</span> <strong>contacto</strong></a>
+        <a href="#experiencia" class="nav-link"><span>02</span> <strong>experiencia</strong></a>
+        <a href="#proyectos" class="nav-link"><span>03</span> <strong>proyectos</strong></a>
+        <a href="#stack" class="nav-link"><span>04</span> <strong>stack</strong></a>
+        <a href="#contacto" class="nav-link"><span>05</span> <strong>contacto</strong></a>
       </nav>
       <button type="button" class="panel-close" id="panel-close" data-close aria-label="Cerrar"></button>
     </div>
@@ -231,6 +244,14 @@
         <p>Cada caso cuenta el problema, la solución, las decisiones técnicas y el resultado. El código que puedo
           compartir está en GitHub, con su documentación.</p>
         <p class="links"><a class="u" href="https://github.com/SantinoSpingola/" target="_blank" rel="noopener"><strong>Ver mi GitHub →</strong></a></p>
+        <a class="feature tilt" href="#hornalla">
+          <span class="feature-tag">Nuevo · Impacto social</span>
+          <img src="img/hornalla-inicio.jpg" alt="Portada de Hornalla" loading="lazy" width="1400" height="875">
+          <span class="feature-body">
+            <strong>Hornalla</strong>
+            <em>Herramientas gratuitas para comedores y merenderos, con datos oficiales del INDEC.</em>
+          </span>
+        </a>
       </div>
       <div class="sheet-col">
         <section class="block">
@@ -268,6 +289,13 @@
             <li><a href="#plataforma-base"><span>13</span><strong>Plataforma base</strong><em>Núcleo para sistemas de gestión</em></a></li>
             <li><a href="#smart-money"><span>14</span><strong>smart-money-tracker</strong><em>Análisis on-chain</em></a></li>
             <li><a href="#btc-bot"><span>15</span><strong>BTC Bot Auto</strong><em>Trading autónomo</em></a></li>
+          </ul>
+        </section>
+        <section class="block">
+          <h5>Impacto social y open source</h5>
+          <ul class="index">
+            <li><a href="#hornalla"><span>16</span><strong>Hornalla <b class="pill">Nuevo</b></strong><em>Comedores y merenderos · datos del INDEC</em></a></li>
+            <li><a href="#indec-mcp"><span>17</span><strong>INDEC MCP</strong><em>Estadísticas oficiales para agentes de IA</em></a></li>
           </ul>
         </section>
       </div>
@@ -975,6 +1003,105 @@
           <h5>Stack</h5>
           <p>Python · Typer · Google Maps · LLMs multi-proveedor</p>
           <p class="note">Producto interno de Argensys — código no público.</p>
+        </section>
+      </div>
+    </article>
+
+    <!-- 16 HORNALLA -->
+    <article class="sheet" id="hornalla" data-title="Hornalla">
+      <div class="sheet-lead">
+        <p class="kicker"><a class="u" href="#proyectos">← Proyectos</a> · Caso 16 — Producto propio · Impacto social · Publicado</p>
+        <h2 class="case-title">Hornalla</h2>
+        <h3 class="lead">Herramientas gratuitas para comedores, merenderos y ollas populares: calculan cuánto cuesta dar de
+          comer con la canasta básica oficial del INDEC, arman el presupuesto, llevan la despensa y ayudan a pedir
+          donaciones con números a la vista.</h3>
+        <p>Muchas organizaciones calculan a mano, o a ojo, cuánto necesitan para el mes, y piden ayuda sin poder
+          mostrar cuánto cuesta lo que hacen. Hornalla hace esas cuentas en segundos, para que ese tiempo vuelva a la
+          gente.</p>
+        <p class="links">
+          <a class="u" href="https://hornalla.vercel.app" target="_blank" rel="noopener"><strong>Usar Hornalla →</strong></a>
+          <a class="u" href="https://github.com/SantinoSpingola/hornalla" target="_blank" rel="noopener"><strong>Ver repositorio →</strong></a>
+        </p>
+      </div>
+      <div class="sheet-col">
+        <section class="block">
+          <h5>Qué incluye</h5>
+          <h6>Calcular —</h6>
+          <p>Costo mensual de alimentar a cada persona según edad y sexo, con la tabla oficial de adultos
+            equivalentes y el valor de la canasta que publica el INDEC.</p>
+          <h6>Presupuesto, despensa y raciones —</h6>
+          <p>Lista de compras, inventario con donaciones que se descuentan solas y aviso de vencimientos.</p>
+          <h6>Compartir —</h6>
+          <p>Mensaje listo para WhatsApp y un generador de prompts de IA que no envía ningún dato.</p>
+          <h6>Donantes y mapa —</h6>
+          <p>Página para donantes y mapa de organizaciones: cada una aparece solo con su consentimiento, y el alias
+            para donar se muestra solo si está verificado.</p>
+        </section>
+      </div>
+      <div class="sheet-col">
+        <section class="block">
+          <h5>Decisiones de ingeniería</h5>
+          <h6>Datos oficiales, verificados —</h6>
+          <p>Con la tabla del INDEC, la calculadora reproduce al centavo los valores de hogar que publica el
+            instituto.</p>
+          <h6>Se actualiza sola —</h6>
+          <p>GitHub Actions baja los datos del INDEC cada mes y commitea solo si cambiaron. Si algo falla, abre un
+            issue.</p>
+          <h6>Privacidad primero —</h6>
+          <p>Los datos de cada organización quedan en su dispositivo. La cuenta para sincronizar es opcional.</p>
+          <h6>Funciona sin conexión —</h6>
+          <p>PWA instalable que sigue andando sin internet después de la primera visita.</p>
+          <p><a class="u" href="#indec-mcp"><strong>Los datos salen de INDEC MCP →</strong></a></p>
+        </section>
+        <section class="block">
+          <h5>Stack</h5>
+          <p>React · Vite · GSAP · WebGL · Leaflet · Supabase · PWA · Vitest · GitHub Actions · Vercel</p>
+          <p class="note">Proyecto independiente: no es oficial ni está afiliado al INDEC.</p>
+        </section>
+      </div>
+      <div class="shots">
+        <figure><img src="img/hornalla-inicio.jpg" alt="Portada de Hornalla" loading="lazy" width="1400" height="875"><figcaption>Portada pública.</figcaption></figure>
+        <figure><img src="img/hornalla-herramienta.jpg" alt="Herramienta de despensa con inventario de alimentos" loading="lazy" width="1400" height="875"><figcaption>La herramienta: despensa con donaciones, compras y consumos.</figcaption></figure>
+      </div>
+    </article>
+
+    <!-- 17 INDEC MCP -->
+    <article class="sheet" id="indec-mcp" data-title="INDEC MCP">
+      <div class="sheet-lead">
+        <p class="kicker"><a class="u" href="#proyectos">← Proyectos</a> · Caso 17 — Open source · Publicado en npm</p>
+        <h2 class="case-title">INDEC MCP</h2>
+        <h3 class="lead">Servidor MCP que conecta agentes de IA con la API oficial del INDEC: inflación, canastas,
+          salarios, EMAE, pobreza, empleo, población y comercio exterior.</h3>
+        <p>Las estadísticas oficiales existen, pero consultarlas exige conocer cada dataset y su formato. Con este
+          servidor, un agente como Claude responde preguntas como «¿cuánto fue la inflación de cada mes y cómo se
+          compara con la canasta básica?» consultando la fuente directamente.</p>
+        <p class="links">
+          <a class="u" href="https://github.com/SantinoSpingola/indec-mcp" target="_blank" rel="noopener"><strong>Ver repositorio →</strong></a>
+          <a class="u" href="https://www.npmjs.com/package/indec-mcp" target="_blank" rel="noopener"><strong>Ver en npm →</strong></a>
+        </p>
+      </div>
+      <div class="sheet-col">
+        <section class="block">
+          <h5>Qué cubre</h5>
+          <p>Los 19 datasets de la API: IPC, canastas CBA y CBT, salarios, precios mayoristas, construcción, EMAE,
+            IPI, pobreza, EPH, población y comercio exterior.</p>
+        </section>
+        <section class="block">
+          <h5>Instalación guiada</h5>
+          <p>Incluye una skill para Claude Code que revisa requisitos, pide permiso antes de instalar, guía al
+            usuario para generar su token y verifica la conexión.</p>
+        </section>
+      </div>
+      <div class="sheet-col">
+        <section class="block">
+          <h5>En producción</h5>
+          <p>Hornalla lo usa como librería para descargar y actualizar cada mes los datos de la canasta.</p>
+          <p><a class="u" href="#hornalla"><strong>Ver Hornalla →</strong></a></p>
+        </section>
+        <section class="block">
+          <h5>Stack</h5>
+          <p>TypeScript · Model Context Protocol · Node.js · npm</p>
+          <p class="note">Proyecto no oficial: no está afiliado ni respaldado por el INDEC.</p>
         </section>
       </div>
     </article>
